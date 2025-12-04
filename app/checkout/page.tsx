@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { useCart } from '@/context/CartContext'
 
@@ -17,10 +17,11 @@ export default function CheckoutPage() {
     deliveryInstructions: '',
   })
 
-  if (cartItems.length === 0) {
-    router.push('/cart')
-    return null
-  }
+  useEffect(() => {
+    if (cartItems.length === 0) {
+      router.push('/cart')
+    }
+  }, [cartItems.length, router])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
